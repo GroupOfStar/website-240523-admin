@@ -1,0 +1,53 @@
+import axios from 'axios'
+import { message } from 'antd'
+
+// 创建 axios 实例
+const request = axios.create({
+  timeout: 60000, // 请求超时时间
+})
+
+// 异常拦截处理器
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const errorHandler = (error: any) => {
+  if (error.response) {
+    const { data, status } = error.response
+    if (status === 403) {
+      message.error({
+        content: 'Forbidden',
+        key: status,
+      })
+    }
+    if (status === 401 && !(data.result && data.result.isLogin)) {
+      message.error({
+        content: 'Authorization verification failed',
+        key: status,
+      })
+    }
+  }
+  return Promise.reject(error)
+}
+
+// request interceptor
+request.interceptors.request.use((config) => {
+  // 从 localstorage 获取 token
+  const token = localStorage.getItem('ACCESS_TOKEN')
+  if (token) {
+    config.headers['Authorization'] = token
+  }
+  return config
+}, errorHandler)
+
+// response interceptor
+request.interceptors.response.use((response) => {
+  const { status, statusText } = response.data
+  if (status === 999) {
+    // router.push('/login')
+    message.warning({
+      content: statusText,
+      key: status,
+    })
+  }
+  return response
+}, errorHandler)
+
+export default request

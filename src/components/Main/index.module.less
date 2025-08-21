@@ -1,0 +1,79 @@
+.layout_wrapper {
+  min-height: 100vh;
+
+  .logo_wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    height: 64px;
+    .logo_img {
+      height: 100%;
+      cursor: pointer;
+    }
+    .logo_title {
+      flex: 1;
+      color: white;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+  }
+
+  .header_wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 0px 16px;
+    .left_header {
+      font-size: 18px;
+      cursor: pointer;
+      &:hover {
+        color: var(--ant-color-primary);
+      }
+    }
+
+    // 右侧操作栏
+    .right_header {
+      height: 100%;
+      line-height: 64px;
+      overflow: hidden;
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.025);
+      }
+      .tenant_role_wrapper {
+        display: inline-block;
+        padding: 0px 12px;
+      }
+      .account_avatar {
+        display: inline-block;
+        height: 100%;
+        padding: 0 12px;
+        cursor: pointer;
+        transition: all 0.3s;
+        .right_header_avatar {
+          margin: 20px 0;
+          margin-right: 8px;
+          vertical-align: top;
+        }
+      }
+    }
+  }
+
+  .main_wrapper {
+    padding: 16px;
+    background-color: #f0f2f5;
+    .content {
+      min-height: 100%;
+      background-color: white;
+      padding: 24px;
+    }
+  }
+
+  .footer_wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #666666;
+  }
+}
